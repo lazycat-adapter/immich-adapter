@@ -11,8 +11,8 @@ application:
     - /=http://immich.dev.libr.immich.lzcapp:2283/
 services:
   immich:
-    # upstream: ghcr.io/immich-app/immich-server:v3.4.2@sha256:17eee2e51be12fe7c2d0bc0b5a851c5ffbdf62fca97b975373df7c5d62a13b4b
-    image: registry.lazycat.cloud/peter/immich-app/immich-server:95556d95e709f5bd
+    # upstream: ghcr.io/immich-app/immich-server:v4.0.0@sha256:be19f9297929c2cc44693ec9740d58ea005bdbd18b3de9a60e63716c62e1550b
+    image: registry.lazycat.cloud/peter/immich-app/immich-server:e2e408655fdaee2d
     environment:
       - TZ=Asia/Shanghai
       - DB_HOSTNAME=postgres.dev.libr.immich.lzcapp
@@ -24,8 +24,8 @@ services:
     binds:
       - /lzcapp/var/photos:/data
   machine-learning:
-    # upstream: ghcr.io/immich-app/immich-machine-learning:v3.4.2@sha256:72db2089878746176c1a5083272cd2d73e4270f839596b42bdf6b12887bbbb89
-    image: registry.lazycat.cloud/peter/immich-app/immich-machine-learning:1ef65a641d5a0229
+    # upstream: ghcr.io/immich-app/immich-machine-learning:v4.0.0@sha256:cd14551881ad418c38bf097c0c1d8e41cdc6b08b0a4d474388f18e252b773064
+    image: registry.lazycat.cloud/peter/immich-app/immich-machine-learning:e2d2ea4af82eeafe
     environment:
       - MACHINE_LEARNING_WORKERS=1
       - MACHINE_LEARNING_WORKER_TIMEOUT=120
