@@ -6,7 +6,7 @@ source:
     revision: 5442733f593aea9b5e826e476fc23ec2e21408da
     tag: v4.0.0
 fingerprint: sha256:e82620105fe4e4a9c5c659affb23db4cf586810d0753841f2b1362c5d4464124
-status: packaged
+status: submitted
 images:
     - id: immich-server
       source_ref: ghcr.io/immich-app/immich-server:v4.0.0@sha256:be19f9297929c2cc44693ec9740d58ea005bdbd18b3de9a60e63716c62e1550b
@@ -195,3 +195,17 @@ reviews:
       created_at: 2026-11-19T12:11:31.187Z
       submitted_at: 2026-11-19T12:11:31.33658929Z
       checked_at: 2026-11-20T12:07:23.854125319Z
+    - id: 25703
+      source:
+        kind: git
+        version: 4.0.0
+        ref: refs/tags/v4.0.0
+        revision: 5442733f593aea9b5e826e476fc23ec2e21408da
+        tag: v4.0.0
+      fingerprint: sha256:e82620105fe4e4a9c5c659affb23db4cf586810d0753841f2b1362c5d4464124
+      application_version: 4.0.0
+      lpk_sha256: cab1cf7e43617fcb9042d345cbd0492b942d97dac986570651499fcfe6d37273
+      status: waiting
+      created_at: 2026-12-19T09:49:08.608Z
+      submitted_at: 2026-12-19T09:49:08.717639798Z
+      checked_at: 2026-12-19T09:49:08.717640289Z
