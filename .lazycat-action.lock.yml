@@ -1,21 +1,21 @@
 version: 2
 source:
     kind: git
-    version: 4.0.0
-    ref: refs/tags/v4.0.0
-    revision: 5442733f593aea9b5e826e476fc23ec2e21408da
-    tag: v4.0.0
-fingerprint: sha256:e82620105fe4e4a9c5c659affb23db4cf586810d0753841f2b1362c5d4464124
-status: submitted
+    version: 4.0.1
+    ref: refs/tags/v4.0.1
+    revision: 276e3c4d6ad2090ae82fbd530a3cef6912ecae1a
+    tag: v4.0.1
+fingerprint: sha256:c130c050cb0f35045daad51afb7d69b1c6db8b40e16b8d861ffc3bc0b418b619
+status: packaged
 images:
     - id: immich-server
-      source_ref: ghcr.io/immich-app/immich-server:v4.0.0@sha256:be19f9297929c2cc44693ec9740d58ea005bdbd18b3de9a60e63716c62e1550b
-      source_digest: sha256:be19f9297929c2cc44693ec9740d58ea005bdbd18b3de9a60e63716c62e1550b
-      runtime_ref: registry.lazycat.cloud/peter/immich-app/immich-server:e2e408655fdaee2d
+      source_ref: ghcr.io/immich-app/immich-server:v4.0.1@sha256:beddd332b338ed8258c10b2131f757ce6207f4f29ff5989510e3be1e5cea45ee
+      source_digest: sha256:beddd332b338ed8258c10b2131f757ce6207f4f29ff5989510e3be1e5cea45ee
+      runtime_ref: registry.lazycat.cloud/peter/immich-app/immich-server:d3b4513512a553c5
     - id: machine-learning
-      source_ref: ghcr.io/immich-app/immich-machine-learning:v4.0.0@sha256:cd14551881ad418c38bf097c0c1d8e41cdc6b08b0a4d474388f18e252b773064
-      source_digest: sha256:cd14551881ad418c38bf097c0c1d8e41cdc6b08b0a4d474388f18e252b773064
-      runtime_ref: registry.lazycat.cloud/peter/immich-app/immich-machine-learning:e2d2ea4af82eeafe
+      source_ref: ghcr.io/immich-app/immich-machine-learning:v4.0.1@sha256:9abb0e727145a7ae3a446efbe6981cc2dfc5267f72595cc47abae4a6126656ce
+      source_digest: sha256:9abb0e727145a7ae3a446efbe6981cc2dfc5267f72595cc47abae4a6126656ce
+      runtime_ref: registry.lazycat.cloud/peter/immich-app/immich-machine-learning:1f7f54b8e597ada9
     - id: redis
       source_ref: docker.io/valkey/valkey:9@sha256:70739f85ad2ee01a726a965584a0f94895f01b0c60b3cc8b0aeef11eaa6888cf
       source_digest: sha256:c7f03d95d897f97eef7ec2d4a6a1e2c0cbe62a36a56b00f304aa536cbe3ec9c1
@@ -26,61 +26,26 @@ images:
       runtime_ref: registry.lazycat.cloud/peter/immich-app/postgres:bacbe7b332150178
 application:
     package: dev.libr.immich
-    version: 4.0.0
-    lpk_sha256: cab1cf7e43617fcb9042d345cbd0492b942d97dac986570651499fcfe6d37273
+    version: 4.0.1
+    lpk_sha256: 36bcbf625f7776490990ca1356c37ec79e133df76dce0ecb440df969adad980c
     changelog: |-
-        Upstream 4.0.0 (since 3.4.2)
-        - chore: version v4.0.0
-        - chore: update base image to 202612172100 (#34201)
-        - chore(deps): update node.js to v26.15.1 (#34199)
-        - docs: document cache directory (#34198)
-        - chore: mount cache dir (#34195)
-        - fix(server): restore owner rewrite for longer role names (#34193)
-        - fix(server): skip merging duplicate group into itself (#34191)
-        - chore(container): update image ghcr.io/immich-app/postgres (45a7a4f → 863f1c5) (#34190)
-        - chore(container): update image ghcr.io/immich-app/postgres (0ea64a5 → 03b6761) (#34189)
-        - fix(server): name software video encoders (#34187)
-        - fix(server): crop edited raw thumbnails at full size (#34186)
-        - chore: make pg19 the default (#34180)
-        - fix(server): show smtp verify error (#34179)
-        - fix(web): timeline unclickable after closing viewer (#34178)
-        - chore(npm): update dependency helmet to v9 (#34170)
-        - fix(server): trash assets removed while watching (#34165)
-        - feat(server): log successful device login details (#34177)
-        - feat(backups): futo backups 1.39.1 (#34176)
-        - fix(web): skip unsaved changes prompt after deleting a workflow (#34172)
-        - fix(web): panorama initial heading (#34169)
-        - fix(server): workflow number field precision (#34163)
-        - chore(github-action): update base-image to v202612151107 - abandoned (#34161)
-        - fix(server): remove empty upload files (#34162)
-        - fix(server): remove asset.replace from api keys (#34157)
-        - fix(mobile): rebuild the timeline when its service changes (#34158)
-        - fix: upgrade to exiftool 13.69 (#34154)
-        - fix(mobile): decode big local originals one at a time on iOS (#34151)
-        - fix(mobile): drop big originals from the image cache (#34150)
-        - chore: version v4.0.0-rc.3
-        - feat(backups): futo backups 1.36.0 (#34137)
-        - fix(server): ignore exiftool json tags (#34131)
-        - chore(server): bump pgvector to v1 (#34123)
-        - chore: remove the native passkey code (#34118)
-        - chore: version v4.0.0-rc.2
-        - feat(server): return a documented view of validation errors (#34084)
-        - fix(server): trim shared link slug on create (#34083)
-        - docs(server): document uploads api (#34073)
-        - feat(server): resumable uploads (#34070)
-        - fix(server): limit webp full-size images to 16383 px (#34037)
-        - fix(server): persist video timebase numerator (#34034)
-        - fix(server): valid openapi spec (#34032)
-        - fix: properly load prerelease server version (#34004)
-        - fix(web): fill the search input when going back from a person's page (#33995)
-        - feat(server)!: remove albums and facets from search response (#33988)
-        - fix(web): cancel timeline init on destroy (#33987)
-        - fix(web): timeline stops loading after switching person (#33986)
-        - chore(npm): update typescript-projects (#33983)
-        - chore!: remove backups feature flag (#33978)
-        - fix: trim activity comments (#33977)
-        - fix: trim shared link slug (#33976)
-packaged_at: 2026-12-19T09:48:47.721082163Z
+        Upstream 4.0.1 (since 4.0.0)
+        - chore: version v4.0.1
+        - feat: album contributions endpoint (#34357)
+        - feat(backups): futo backups 1.47.0 (#34352)
+        - fix(web): show contributor counts in shared album options (#34349)
+        - fix(mobile): hide version warning when version read fails (#34342)
+        - fix(ml): apply icc profiles (#34340)
+        - chore(server)!: raise vchord minimum (#34341)
+        - fix(native): avoid gamma underflow (#34331)
+        - fix(server): handle colour interpretation in native core (#34329)
+        - fix(server): normalize embeddings when converting to halfvec (#34305)
+        - fix(mobile): send the backup delay to the android worker (#34258)
+        - fix(server): online returning library files (#34247)
+        - fix(server): allow saving jpeg images larger than 8192x8192 (#34248)
+        - chore: unpin postgres image digest (#34232)
+        - fix(server): plugin version upgrade (#34226)
+packaged_at: 2026-12-22T10:52:35.256699049Z
 reviews:
     - id: 20112
       source:
