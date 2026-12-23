@@ -13,6 +13,7 @@ on:
   schedule:
     # 03:37 UTC = 11:37 China Standard Time.
     - cron: '37 3 * * *'
+    - cron: '37 15 * * *'
   workflow_dispatch:
     inputs:
       dry-run:
@@ -23,10 +24,18 @@ on:
         description: 修复适配配置后，重新打包被拒绝的源版本并提升应用版本。须取消仅检查。
         type: boolean
         default: false
+      force-rebuild:
+        description: Rebuild the current source after adapter packaging changes.
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   pull-requests: write
+
+concurrency:
+  group: lazycat-adapter-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -36,4 +45,5 @@ jobs:
       operation: auto
       dry-run: ${{ github.event_name == 'push' || inputs.dry-run || false }}
       retry-rejected: ${{ github.event_name == 'workflow_dispatch' && inputs.retry-rejected || false }}
+      force-rebuild: ${{ github.event_name == 'workflow_dispatch' && inputs.force-rebuild || false }}
     secrets: inherit
